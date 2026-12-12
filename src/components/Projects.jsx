@@ -19,6 +19,7 @@ import {
   SiTypescript,
   SiThreedotjs,
   SiSqlalchemy,
+  SiLangchain,
 } from 'react-icons/si'
 import { BsCodeSlash, BsDiagram3 } from 'react-icons/bs'
 import { useTheme } from '../context/ThemeContext'
@@ -49,6 +50,8 @@ const iconMap = {
   LLaMA: { icon: FaBrain, color: '#b535f6' },
   Groq: { icon: FiCpu, color: '#f97316' },
   LangGraph: { icon: BsDiagram3, color: '#00e5ff' },
+  LangChain: { icon: SiLangchain, color: '#2dba4e' },
+  MCP: { icon: FiLayers, color: '#00ff88' },
   'MCP Server': { icon: FiLayers, color: '#00ff88' },
   Whisper: { icon: FaMicrochip, color: '#9b72ff' },
   Pinecone: { icon: FaSeedling, color: '#00c785' },
@@ -214,7 +217,10 @@ function ProjectCard({ project, index, isPixel, playSfx }) {
           <h3 className={`font-bold text-2xl text-text-primary mb-1 ${isPixel ? 'font-pixel' : 'font-syne'}`}>
             {project.name}
           </h3>
-          <p className="font-mono text-xs md:text-sm text-accent mb-5">{project.subtitle}</p>
+          <p className="font-mono text-xs md:text-sm text-accent mb-1">{project.subtitle}</p>
+          {project.period && (
+            <p className="font-mono text-[11px] text-text-dim mb-5">{project.period}</p>
+          )}
 
           <div className="flex flex-wrap gap-2 mb-6">
             {project.tech.map((t) => {

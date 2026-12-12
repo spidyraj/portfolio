@@ -16,6 +16,7 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('')
   const { isPixel, toggleTheme, soundEnabled, toggleSound, playSfx } = useTheme()
 
   const { scrollYProgress } = useScroll()
@@ -30,6 +31,39 @@ export default function Navbar() {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  // Track active section in viewport
+  useEffect(() => {
+    const sections = navLinks
+      .map((l) => document.querySelector(l.href))
+      .filter(Boolean)
+
+    if (!sections.length) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`)
+          }
+        })
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    )
+
+    sections.forEach((sec) => observer.observe(sec))
+    return () => observer.disconnect()
+  }, [])
+
+  // Close mobile menu on Escape key
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
 
   const handleNav = (href) => {
     playSfx()
@@ -73,32 +107,40 @@ export default function Navbar() {
                 : 'font-mono text-accent text-lg sm:text-xl'
             }`}
           >
-            {isPixel && (
-              <span className="inline-block w-2.5 h-2.5 bg-accent animate-pulse" />
-            )}
+            {isPixel && <span className="inline-block w-2.5 h-2.5 bg-accent animate-pulse" />}
             <span>DIVYANSHU RAJ</span>
           </a>
 
           {/* Desktop Links */}
-          <div className="hidden lg:flex items-center gap-3">
-            {navLinks.map((link) => (
-              <button
-                key={link.label}
-                onClick={() => handleNav(link.href)}
-                className={`text-xs xl:text-sm px-3.5 py-1.5 transition-all duration-200 tracking-wide ${
-                  isPixel
-                    ? 'font-pixel text-text-secondary border-2 border-transparent hover:border-accent hover:text-accent hover:bg-accent/10 active:translate-y-0.5'
-                    : 'font-mono text-text-secondary rounded-lg border border-border-color/50 hover:border-accent/60 hover:text-accent hover:bg-accent/5 active:scale-95'
-                }`}
-              >
-                {link.label}
-              </button>
-            ))}
+          <div className="hidden lg:flex items-center gap-2">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href
+              return (
+                <button
+                  key={link.label}
+                  onClick={() => handleNav(link.href)}
+                  className={`text-xs xl:text-sm px-3 py-1.5 transition-all duration-200 tracking-wide ${
+                    isPixel
+                      ? `font-pixel border-2 ${
+                          isActive
+                            ? 'border-accent text-accent bg-accent/10 shadow-[2px_2px_0_#000]'
+                            : 'border-transparent text-text-secondary hover:border-accent hover:text-accent hover:bg-accent/10'
+                        }`
+                      : `font-mono rounded-lg border ${
+                          isActive
+                            ? 'border-accent/60 text-accent bg-accent/10'
+                            : 'border-border-color/40 text-text-secondary hover:border-accent/60 hover:text-accent hover:bg-accent/5'
+                        }`
+                  }`}
+                >
+                  {link.label}
+                </button>
+              )
+            })}
           </div>
 
           {/* Right Controls: Theme Toggle + SFX + Hire Me */}
           <div className="flex items-center gap-2.5">
-            {/* Pixel / Studio Theme Toggle */}
             <button
               onClick={toggleTheme}
               title={isPixel ? 'Switch to Studio Dark Theme' : 'Switch to 8-Bit Pixel Dark Theme'}
@@ -122,7 +164,6 @@ export default function Navbar() {
               )}
             </button>
 
-            {/* 8-Bit SFX Toggle (shown in Pixel Mode) */}
             {isPixel && (
               <button
                 onClick={toggleSound}
@@ -134,7 +175,6 @@ export default function Navbar() {
               </button>
             )}
 
-            {/* Desktop CTA */}
             <button
               onClick={() => handleNav('#contact')}
               className={`hidden md:block text-xs xl:text-sm px-4 py-1.5 transition-all duration-200 tracking-wide ${
@@ -146,7 +186,6 @@ export default function Navbar() {
               {isPixel ? 'HIRE_ME ↗' : 'Hire Me ↗'}
             </button>
 
-            {/* Hamburger */}
             <button
               className="lg:hidden flex flex-col gap-1.5 p-2"
               onClick={() => {
@@ -154,6 +193,7 @@ export default function Navbar() {
                 setMenuOpen(!menuOpen)
               }}
               aria-label="Toggle menu"
+              aria-expanded={menuOpen}
             >
               <span className={`block w-6 h-0.5 bg-text-primary transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
               <span className={`block w-6 h-0.5 bg-text-primary transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
@@ -171,13 +211,15 @@ export default function Navbar() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
             transition={{ duration: 0.25, ease: 'easeInOut' }}
-            className="fixed inset-0 z-40 bg-bg-primary flex flex-col items-center justify-center gap-6"
+            className="fixed inset-0 z-40 bg-bg-primary/95 backdrop-blur-lg flex flex-col items-center justify-center gap-5"
           >
             {navLinks.map((link) => (
               <button
                 key={link.label}
                 onClick={() => handleNav(link.href)}
-                className={`text-2xl sm:text-3xl font-bold text-text-primary px-6 py-2 hover:text-accent transition-all ${
+                className={`text-2xl sm:text-3xl font-bold px-6 py-2 transition-all ${
+                  activeSection === link.href ? 'text-accent' : 'text-text-primary hover:text-accent'
+                } ${
                   isPixel ? 'font-pixel border-2 border-transparent hover:border-accent' : 'font-syne rounded-xl hover:bg-white/5'
                 }`}
               >

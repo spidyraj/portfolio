@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { FiAward } from 'react-icons/fi'
 import { useTheme } from '../context/ThemeContext'
 
 const fadeUp = {
@@ -76,13 +77,13 @@ export default function About() {
             </div>
           </motion.div>
 
-          {/* Right: Stats & Education */}
+          {/* Right: Stats, Education & Certifications */}
           <motion.div variants={fadeUp} className="space-y-5">
             <h3 className={`font-semibold text-2xl text-text-primary ${isPixel ? 'font-pixel' : 'font-syne'}`}>
-              Education &amp; Details
+              Education &amp; Credentials
             </h3>
             <div
-              className={`glass-card p-6 md:p-8 space-y-3.5 glow-cyan-hover transition-all duration-300 ${
+              className={`glass-card p-6 md:p-7 space-y-3 glow-cyan-hover transition-all duration-300 ${
                 isPixel ? '' : 'rounded-[1.75rem]'
               }`}
             >
@@ -90,9 +91,9 @@ export default function About() {
                 { label: 'Current Role', value: 'Project Intern — AI Engineer @ Fractal' },
                 { label: 'Degree', value: 'B.Tech in Information Technology' },
                 { label: 'University', value: 'KIIT University, Bhubaneswar' },
-                { label: 'Graduation', value: '2026' },
+                { label: 'Duration', value: 'Sep 2022 – Jun 2026' },
                 { label: 'CGPA', value: '9.29 / 10' },
-                { label: 'Location', value: 'Bengaluru / Bhubaneswar, India' },
+                { label: 'Location', value: 'Bengaluru, Karnataka, India' },
               ].map((item) => (
                 <div
                   key={item.label}
@@ -110,24 +111,46 @@ export default function About() {
               ))}
             </div>
 
-            {/* IBM Cert badge */}
-            <div
-              className={`flex items-center gap-3 px-4 py-3.5 glass-card ${
-                isPixel ? '' : 'rounded-xl border border-border-color/50'
-              }`}
-            >
+            {/* Certifications & Achievements */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div
-                className={`w-8 h-8 bg-accent/10 border border-accent/30 flex items-center justify-center text-accent text-xs font-bold flex-shrink-0 ${
-                  isPixel ? '' : 'rounded'
+                className={`flex items-start gap-3 px-4 py-3.5 glass-card ${
+                  isPixel ? '' : 'rounded-xl border border-border-color/50'
                 }`}
               >
-                IBM
+                <div
+                  className={`w-8 h-8 bg-accent/10 border border-accent/30 flex items-center justify-center text-accent text-xs font-bold flex-shrink-0 mt-0.5 ${
+                    isPixel ? '' : 'rounded'
+                  }`}
+                >
+                  IBM
+                </div>
+                <div>
+                  <p className={`text-xs md:text-sm font-semibold text-text-primary ${isPixel ? 'font-pixel' : 'font-syne'}`}>
+                    RAG &amp; Agentic AI Cert
+                  </p>
+                  <p className="font-mono text-[11px] text-text-secondary mt-0.5">IBM · Sep 2025</p>
+                </div>
               </div>
-              <div>
-                <p className={`text-sm font-semibold text-text-primary ${isPixel ? 'font-pixel' : 'font-syne'}`}>
-                  IBM Professional Certificate
-                </p>
-                <p className="font-mono text-xs text-text-secondary">RAG and Agentic AI — Sep 2025</p>
+
+              <div
+                className={`flex items-start gap-3 px-4 py-3.5 glass-card ${
+                  isPixel ? '' : 'rounded-xl border border-border-color/50'
+                }`}
+              >
+                <div
+                  className={`w-8 h-8 bg-accent-purple/10 border border-accent-purple/30 flex items-center justify-center text-accent-purple text-sm flex-shrink-0 mt-0.5 ${
+                    isPixel ? '' : 'rounded'
+                  }`}
+                >
+                  <FiAward />
+                </div>
+                <div>
+                  <p className={`text-xs md:text-sm font-semibold text-text-primary ${isPixel ? 'font-pixel' : 'font-syne'}`}>
+                    Lumen Hackathon
+                  </p>
+                  <p className="font-mono text-[11px] text-text-secondary mt-0.5">Runner-up · Nov 2025</p>
+                </div>
               </div>
             </div>
           </motion.div>

@@ -167,9 +167,9 @@ export default function Hero() {
               ) : (
                 <div className="flex flex-wrap gap-3">
                   {[
-                    { label: '9.29 CGPA', sub: 'KIIT IT' },
-                    { label: 'LangGraph + MCP', sub: 'Agentic AI' },
-                    { label: 'FastAPI · Spring', sub: 'Production APIs' },
+                    { label: 'Fractal Analytics', sub: 'AI Engineer Intern' },
+                    { label: '9.29 CGPA', sub: 'KIIT IT · 2026' },
+                    { label: 'LangGraph + MCP', sub: 'Agentic AI & Eval' },
                   ].map((stat) => (
                     <div
                       key={stat.label}
@@ -278,7 +278,7 @@ export default function Hero() {
               )}
 
               {/* Orbiting Tech Icons */}
-              <div className="absolute inset-[-18%] w-[136%] h-[136%] animate-spin-slower opacity-90 pointer-events-none">
+              <div className="absolute inset-[-10%] w-[120%] h-[120%] md:inset-[-18%] md:w-[136%] md:h-[136%] animate-spin-slower opacity-90 pointer-events-none">
                 <FaJava
                   title="Java"
                   size={40}
