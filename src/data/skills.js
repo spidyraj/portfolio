@@ -1,18 +1,30 @@
 export const skills = [
   {
-    category: "Core Backend",
-    items: ["Python", "FastAPI", "Java", "Spring Boot", "Express.js", "REST APIs", "Microservices"]
+    category: "Languages",
+    items: ["Python", "SQL"]
   },
   {
-    category: "Data & Persistence",
-    items: ["SQL", "PostgreSQL", "SQLAlchemy", "MySQL", "Prisma ORM", "Pinecone", "Supabase"]
+    category: "AI / Agents",
+    items: ["LangGraph", "LangChain", "MCP", "RAG", "Graph RAG", "Tool Calling", "Vector Databases", "DeepEval", "Inspect AI"]
   },
   {
-    category: "AI, Agents & Evaluation",
-    items: ["LangGraph", "MCP Server", "RAG Systems", "DeepEval", "Inspect AI", "Groq / LLaMA", "Whisper"]
+    category: "Backend",
+    items: ["FastAPI", "RESTful APIs", "Microservices", "JWT Authentication", "SQLAlchemy"]
   },
   {
-    category: "Frontend & Infrastructure",
-    items: ["React", "Next.js", "TypeScript", "Docker", "AWS", "Git", "Vercel"]
+    category: "Databases",
+    items: ["PostgreSQL", "MySQL", "Redis", "MongoDB"]
+  },
+  {
+    category: "DevOps & Cloud",
+    items: ["Docker", "Git", "GitHub", "AWS", "CI/CD"]
+  },
+  {
+    category: "Tools & Testing",
+    items: ["Postman", "JMeter", "REST API Testing", "Pytest", "Claude Code"]
+  },
+  {
+    category: "Core CS",
+    items: ["Data Structures & Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks", "Agile"]
   }
 ]

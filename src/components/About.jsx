@@ -127,7 +127,7 @@ export default function About() {
                 <p className={`text-sm font-semibold text-text-primary ${isPixel ? 'font-pixel' : 'font-syne'}`}>
                   IBM Professional Certificate
                 </p>
-                <p className="font-mono text-xs text-text-secondary">RAG and Agentic AI — 2026</p>
+                <p className="font-mono text-xs text-text-secondary">RAG and Agentic AI — Sep 2025</p>
               </div>
             </div>
           </motion.div>
