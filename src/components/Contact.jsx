@@ -2,15 +2,16 @@ import { useState, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { FiMail, FiLinkedin, FiGithub, FiPhone } from 'react-icons/fi'
 import emailjs from '@emailjs/browser'
+import { useTheme } from '../context/ThemeContext'
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } }
+  hidden: { opacity: 0, y: 26 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
 }
 
 const stagger = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } }
+  visible: { transition: { staggerChildren: 0.1 } },
 }
 
 const contactLinks = [
@@ -21,6 +22,7 @@ const contactLinks = [
 ]
 
 export default function Contact() {
+  const { isPixel, playSfx } = useTheme()
   const formRef = useRef()
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
@@ -32,37 +34,31 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault()
+    playSfx()
     setLoading(true)
 
-    emailjs.sendForm(
-      'service_tk549tl',     // Service ID
-      'template_yvif9ab',     // Template ID
-      formRef.current,        // The form 
-      'sfWtsvcWmxtd2FPxo'     // Public Key
-    )
-    .then((result) => {
-      console.log(result.text)
-      setLoading(false)
-      setSubmitted(true)
-    }, (error) => {
-      console.log(error.text)
-      setLoading(false)
-      alert("Failed to send message. Please try again.")
-    })
+    emailjs
+      .sendForm(
+        'service_tk549tl',
+        'template_yvif9ab',
+        formRef.current,
+        'sfWtsvcWmxtd2FPxo'
+      )
+      .then(
+        () => {
+          setLoading(false)
+          setSubmitted(true)
+        },
+        () => {
+          setLoading(false)
+          alert('Failed to send message. Please try again.')
+        }
+      )
   }
 
   return (
     <section id="contact" className="section-padding bg-bg-secondary border-t border-border-color">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="mb-14"
-        >
-        </motion.div>
-
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           {/* Left */}
           <motion.div
@@ -70,19 +66,36 @@ export default function Contact() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="space-y-8"
+            className="space-y-7"
           >
-            <motion.h2 variants={fadeUp} className="font-syne font-bold text-4xl md:text-5xl text-text-primary leading-tight drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]">
-              Let&apos;s work<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent-purple drop-shadow-[0_0_8px_rgba(0,229,255,0.6)]">together.</span>
+            <motion.p variants={fadeUp} className="font-mono text-xs text-accent uppercase tracking-widest">
+              {isPixel ? '// SEND_TRANSMISSION' : '// Get In Touch'}
+            </motion.p>
+            <motion.h2
+              variants={fadeUp}
+              className={`font-bold text-4xl md:text-5xl text-text-primary leading-tight ${
+                isPixel ? 'font-pixel drop-shadow-[3px_3px_0_#00ff88]' : 'font-syne'
+              }`}
+            >
+              Let&apos;s work
+              <br />
+              <span
+                className={
+                  isPixel
+                    ? 'text-accent'
+                    : 'text-transparent bg-clip-text bg-gradient-to-r from-accent to-accent-purple'
+                }
+              >
+                together.
+              </span>
             </motion.h2>
-            <motion.p variants={fadeUp} className="font-mono text-sm text-text-secondary leading-relaxed max-w-sm">
-              Available for <span className="text-accent font-semibold">SDE / Backend Engineering roles</span> from May 2026.
+            <motion.p variants={fadeUp} className="font-mono text-sm text-text-secondary leading-relaxed max-w-md">
+              Open to <span className="text-accent font-semibold">AI Engineer &amp; Backend SDE roles</span>.
               I respond to all serious enquiries within 24 hours.
-              Whether it&apos;s a full-time role, internship, or interesting technical collaboration — drop a message.
+              Whether it&apos;s a full-time opportunity or an interesting technical collaboration — drop a message.
             </motion.p>
 
-            <motion.div variants={stagger} className="space-y-4">
+            <motion.div variants={stagger} className="space-y-3.5">
               {contactLinks.map((link) => {
                 const Icon = link.icon
                 return (
@@ -92,6 +105,7 @@ export default function Contact() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => playSfx()}
                     className="flex items-center gap-3 group"
                   >
                     <Icon className="text-text-dim group-hover:text-accent transition-colors text-sm flex-shrink-0" />
@@ -106,29 +120,36 @@ export default function Contact() {
 
           {/* Right: Form */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="glass-card glow-cyan-hover transition-all duration-300 rounded-[2rem] p-8 md:p-10"
+            transition={{ duration: 0.55, delay: 0.15 }}
+            className={`glass-card glow-cyan-hover transition-all duration-300 p-7 md:p-10 ${
+              isPixel ? '' : 'rounded-[1.75rem]'
+            }`}
           >
             {submitted ? (
               <div className="text-center py-12 space-y-3">
                 <div className="text-3xl">✅</div>
-                <p className="font-syne font-semibold text-text-primary text-lg">Message Sent!</p>
+                <p className={`font-semibold text-text-primary text-lg ${isPixel ? 'font-pixel' : 'font-syne'}`}>
+                  Message Sent!
+                </p>
                 <p className="font-mono text-sm text-text-secondary">
                   Thanks! I&apos;ll get back to you soon.
                 </p>
                 <button
-                  onClick={() => { setSubmitted(false); setForm({ name: '', email: '', message: '' }) }}
+                  onClick={() => {
+                    playSfx()
+                    setSubmitted(false)
+                    setForm({ name: '', email: '', message: '' })
+                  }}
                   className="font-mono text-xs text-accent hover:underline mt-4 block mx-auto"
                 >
                   Send another message
                 </button>
               </div>
             ) : (
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
-                {/* Name */}
+              <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
                 <div className="space-y-1.5">
                   <label className="font-mono text-xs text-accent uppercase tracking-widest">Name</label>
                   <input
@@ -138,12 +159,12 @@ export default function Contact() {
                     value={form.name}
                     onChange={handleChange}
                     placeholder="Your name"
-                    className="w-full bg-bg-secondary/40 border border-border-color/50 rounded-xl px-4 py-3
-                               font-mono text-sm text-text-primary placeholder-text-dim outline-none
-                               focus:border-accent focus:shadow-[0_0_15px_rgba(0,229,255,0.2)] transition-all"
+                    className={`w-full bg-bg-secondary/60 border border-border-color px-4 py-3 font-mono text-sm text-text-primary placeholder-text-dim outline-none focus:border-accent transition-all ${
+                      isPixel ? '' : 'rounded-xl focus:shadow-[0_0_15px_rgba(0,229,255,0.2)]'
+                    }`}
                   />
                 </div>
-                {/* Email */}
+
                 <div className="space-y-1.5">
                   <label className="font-mono text-xs text-accent uppercase tracking-widest">Email</label>
                   <input
@@ -153,12 +174,12 @@ export default function Contact() {
                     value={form.email}
                     onChange={handleChange}
                     placeholder="your@email.com"
-                    className="w-full bg-bg-secondary/40 border border-border-color/50 rounded-xl px-4 py-3
-                               font-mono text-sm text-text-primary placeholder-text-dim outline-none
-                               focus:border-accent focus:shadow-[0_0_15px_rgba(0,229,255,0.2)] transition-all"
+                    className={`w-full bg-bg-secondary/60 border border-border-color px-4 py-3 font-mono text-sm text-text-primary placeholder-text-dim outline-none focus:border-accent transition-all ${
+                      isPixel ? '' : 'rounded-xl focus:shadow-[0_0_15px_rgba(0,229,255,0.2)]'
+                    }`}
                   />
                 </div>
-                {/* Message */}
+
                 <div className="space-y-1.5">
                   <label className="font-mono text-xs text-accent uppercase tracking-widest">Message</label>
                   <textarea
@@ -168,18 +189,22 @@ export default function Contact() {
                     onChange={handleChange}
                     placeholder="What's on your mind?"
                     rows={5}
-                    className="w-full bg-bg-secondary/40 border border-border-color/50 rounded-xl px-4 py-3
-                               font-mono text-sm text-text-primary placeholder-text-dim outline-none
-                               focus:border-accent focus:shadow-[0_0_15px_rgba(0,229,255,0.2)] transition-all resize-none"
+                    className={`w-full bg-bg-secondary/60 border border-border-color px-4 py-3 font-mono text-sm text-text-primary placeholder-text-dim outline-none focus:border-accent transition-all resize-none ${
+                      isPixel ? '' : 'rounded-xl focus:shadow-[0_0_15px_rgba(0,229,255,0.2)]'
+                    }`}
                   />
                 </div>
+
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-4 bg-gradient-to-r from-accent to-accent-purple text-bg-primary font-mono text-sm font-bold rounded-xl
-                             hover:shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all disabled:opacity-60 disabled:hover:shadow-none"
+                  className={`w-full py-3.5 text-sm font-bold transition-all disabled:opacity-60 ${
+                    isPixel
+                      ? 'font-pixel pixel-btn bg-accent text-[#040406]'
+                      : 'font-mono rounded-xl bg-gradient-to-r from-accent to-accent-purple text-bg-primary hover:shadow-[0_0_20px_rgba(0,229,255,0.4)]'
+                  }`}
                 >
-                  {loading ? 'Sending...' : 'Send Message →'}
+                  {loading ? 'Sending...' : isPixel ? '▶ SEND_MESSAGE' : 'Send Message →'}
                 </button>
               </form>
             )}

@@ -1,57 +1,68 @@
 import { motion } from 'framer-motion'
+import { useTheme } from '../context/ThemeContext'
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: 'easeOut' } }
+  hidden: { opacity: 0, y: 26 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
 }
 
 const stagger = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.12 } }
+  visible: { transition: { staggerChildren: 0.1 } },
 }
 
 export default function About() {
+  const { isPixel, playSfx } = useTheme()
+
   return (
     <section id="about" className="section-padding bg-bg-secondary border-t border-border-color">
       <div className="max-w-7xl mx-auto">
-        {/* Section header */}
         <motion.div
           variants={stagger}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="mb-14"
+          className="mb-12"
         >
-          <motion.h2 variants={fadeUp} className="font-syne font-bold text-3xl md:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-text-primary to-text-secondary drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]">
+          <motion.p variants={fadeUp} className="font-mono text-xs text-accent uppercase tracking-widest mb-2">
+            {isPixel ? '// CHARACTER_BIO' : '// Profile'}
+          </motion.p>
+          <motion.h2
+            variants={fadeUp}
+            className={`font-bold text-3xl md:text-5xl ${
+              isPixel
+                ? 'font-pixel text-text-primary drop-shadow-[3px_3px_0_#00ff88]'
+                : 'font-syne text-transparent bg-clip-text bg-gradient-to-r from-text-primary to-text-secondary'
+            }`}
+          >
             About
           </motion.h2>
         </motion.div>
 
-        {/* 2-column text grid */}
         <motion.div
           variants={stagger}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20"
+          className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16"
         >
           {/* Left: Bio */}
-          <motion.div variants={fadeUp} className="space-y-6">
-            <h3 className="font-syne font-semibold text-2xl text-text-primary">About Me</h3>
-            <p className="font-mono text-base text-text-secondary leading-relaxed">
-              I specialize in building scalable backend systems — from high-throughput REST APIs to AI-driven retrieval pipelines deployed in production.
-              My projects handle real concurrent workloads on Railway, and my engineering philosophy prioritises
-              correctness, observability, and clean system boundaries over feature velocity.
+          <motion.div variants={fadeUp} className="space-y-5">
+            <h3 className={`font-semibold text-2xl text-text-primary ${isPixel ? 'font-pixel' : 'font-syne'}`}>
+              Professional Summary
+            </h3>
+            <p className="font-mono text-sm md:text-base text-text-secondary leading-relaxed">
+              AI Engineer with hands-on experience building and evaluating tool-using AI agents, RAG pipelines, and LangGraph / MCP-based systems. Proficient in Python, FastAPI, and SQL, with experience developing production applications, RESTful APIs, and PostgreSQL-backed systems.
             </p>
-            <p className="font-mono text-base text-text-secondary leading-relaxed">
-              I sit at the intersection of classical backend engineering and modern AI infrastructure.
-              I&apos;ve built multi-modal RAG systems using FastAPI + Pinecone, architected JWT-based auth flows in Spring Boot, and containerised full-stack applications with Docker.
+            <p className="font-mono text-sm md:text-base text-text-secondary leading-relaxed">
+              Currently an AI Engineer Project Intern at <span className="text-accent font-semibold">Fractal Analytics</span> (Bengaluru), where I build SQL Query Agents and custom evaluation pipelines with <span className="text-text-primary">DeepEval</span> and <span className="text-text-primary">Inspect AI</span> to measure agent quality, faithfulness, and regressions.
             </p>
-            <div className="pt-4 flex gap-4 flex-wrap">
+            <div className="pt-3 flex gap-4 flex-wrap items-center">
               <a
                 href="#contact"
                 onClick={(e) => {
                   e.preventDefault()
+                  playSfx()
                   document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
                 }}
                 className="font-mono text-sm text-accent hover:underline flex items-center gap-2"
@@ -59,33 +70,63 @@ export default function About() {
                 Hire me ↗
               </a>
               <span className="font-mono text-sm text-text-dim">·</span>
-              <span className="font-mono text-sm text-[#2dba4e]">Available for SDE roles.</span>
+              <span className="font-mono text-sm text-accent-green">
+                Open to Full-Time AI &amp; Backend Roles
+              </span>
             </div>
           </motion.div>
 
           {/* Right: Stats & Education */}
-          <motion.div variants={fadeUp} className="space-y-6">
-            <h3 className="font-syne font-semibold text-2xl text-text-primary">Education & Details</h3>
-            <div className="glass-card rounded-[2rem] p-8 space-y-4 glow-cyan-hover transition-all duration-300">
+          <motion.div variants={fadeUp} className="space-y-5">
+            <h3 className={`font-semibold text-2xl text-text-primary ${isPixel ? 'font-pixel' : 'font-syne'}`}>
+              Education &amp; Details
+            </h3>
+            <div
+              className={`glass-card p-6 md:p-8 space-y-3.5 glow-cyan-hover transition-all duration-300 ${
+                isPixel ? '' : 'rounded-[1.75rem]'
+              }`}
+            >
               {[
+                { label: 'Current Role', value: 'Project Intern — AI Engineer @ Fractal' },
                 { label: 'Degree', value: 'B.Tech in Information Technology' },
                 { label: 'University', value: 'KIIT University, Bhubaneswar' },
-                { label: 'Graduation', value: 'Expected 2026' },
+                { label: 'Graduation', value: '2026' },
                 { label: 'CGPA', value: '9.29 / 10' },
-                { label: 'Location', value: 'Bhubaneswar, Odisha, India' },
-                { label: 'Availability', value: 'Open to roles from 2026' },
+                { label: 'Location', value: 'Bengaluru / Bhubaneswar, India' },
               ].map((item) => (
-                <div key={item.label} className="flex flex-col sm:flex-row justify-between sm:items-center py-2 border-b border-border-color/30 last:border-0 gap-2">
+                <div
+                  key={item.label}
+                  className="flex flex-col sm:flex-row justify-between sm:items-center py-2 border-b border-border-color/40 last:border-0 gap-1.5"
+                >
                   <span className="font-mono text-xs uppercase tracking-widest text-accent">{item.label}</span>
-                  <span className={`font-mono text-sm font-semibold text-right ${item.label === 'Availability' ? 'text-[#2dba4e]' : 'text-text-primary'}`}>{item.value}</span>
+                  <span
+                    className={`font-mono text-xs md:text-sm font-semibold sm:text-right ${
+                      item.label === 'Current Role' ? 'text-accent-green' : 'text-text-primary'
+                    }`}
+                  >
+                    {item.value}
+                  </span>
                 </div>
               ))}
             </div>
+
             {/* IBM Cert badge */}
-            <div className="flex items-center gap-3 px-4 py-3 glass-card rounded-xl border border-border-color/40">
-              <div className="w-7 h-7 rounded bg-accent/10 flex items-center justify-center text-accent text-xs font-bold flex-shrink-0">IBM</div>
+            <div
+              className={`flex items-center gap-3 px-4 py-3.5 glass-card ${
+                isPixel ? '' : 'rounded-xl border border-border-color/50'
+              }`}
+            >
+              <div
+                className={`w-8 h-8 bg-accent/10 border border-accent/30 flex items-center justify-center text-accent text-xs font-bold flex-shrink-0 ${
+                  isPixel ? '' : 'rounded'
+                }`}
+              >
+                IBM
+              </div>
               <div>
-                <p className="font-syne text-sm font-semibold text-text-primary">IBM Professional Certificate</p>
+                <p className={`text-sm font-semibold text-text-primary ${isPixel ? 'font-pixel' : 'font-syne'}`}>
+                  IBM Professional Certificate
+                </p>
                 <p className="font-mono text-xs text-text-secondary">RAG and Agentic AI — 2026</p>
               </div>
             </div>

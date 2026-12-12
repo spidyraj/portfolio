@@ -1,14 +1,18 @@
 # Divyanshu Raj — Portfolio
 
-Personal portfolio website for Divyanshu Raj, Backend Engineer.
+Personal portfolio website for **Divyanshu Raj** — AI & Backend Systems Engineer (Project Intern — AI Engineer at **Fractal Analytics**, Jun 2026 – Present).
 
-Built with **React + Vite**, **Tailwind CSS**, **Framer Motion**, and **React Router DOM**.
+Built with **React 18 + Vite**, **Tailwind CSS**, **Framer Motion**, **React Router DOM**, and a **Dual-Theme Engine** featuring **Studio Dark** and a **Totally Dark 8-Bit Pixel Arcade** mode with synthesized Web Audio SFX.
+
+## ✨ Key Highlights
+- **Dual-Theme Switcher (`Studio` / `Pixel`)**: 1-click toggle in the navbar between sleek glassmorphic Studio Dark and a totally dark, sharp-cornered 8-Bit Pixel Arcade theme (`#040406` obsidian surfaces, neon emerald accents, RPG stat bars, CRT scanlines, and optional synthesized Web Audio 8-bit sound effects).
+- **Experience Section**: Showcases AI Engineering work at **Fractal Analytics** (SQL Query Agents, Inspect AI, DocBench, SpreadBench, DeepEval custom metrics, and RAG evaluation workflows).
+- **Interactive Engineering Case Studies**: Deep-dive architecture flows, key decisions, challenges, and results for every project.
 
 ## 🌟 Featured Projects
-- **QueryVault**: Multi-Modal RAG AI Chatbot (Llama 3 70B, Pinecone Serverless, FastAPI, Supabase AES Encryption).
-- **Task Management System**: Enterprise Full-Stack Application (Next.js + Express.js + PostgreSQL).
-- **Fitness Tracker**: Full-Stack Spring Boot microservice.
-
+- **Query Vault 2.0**: Enterprise Multimodal RAG, LangGraph & Reusable MCP Server Canvas Platform (Next.js 14, FastAPI, LangGraph, MCP Server, Pinecone + FAISS Dual RAG, Groq LLaMA 3.3-70B, Whisper STT, OWASP Guardrails, Interactive Canvas, Studio & Minecraft Pixel themes).
+- **Task Management System**: Enterprise Full-Stack Application (Next.js, Express.js, Prisma ORM, PostgreSQL, JWT Auth).
+- **FitPulse AI**: Full-Stack Fitness, Nutrition & AI Coaching Platform (Python FastAPI, SQLAlchemy 2.0, React 18 + TypeScript, PostgreSQL/SQLite, Groq `llama-3.1-8b-instant` with TTLCache, MET telemetry, 90+ Indian & global foods, Hydration & Body Metrics).
 
 ## 🚀 Getting Started
 
@@ -20,6 +24,9 @@ npm install
 npm run dev
 # → Opens at http://localhost:5173
 
+# Run linter
+npm run lint
+
 # Build for production
 npm run build
 
@@ -27,45 +34,30 @@ npm run build
 npm run preview
 ```
 
-## 📁 Adding Your Assets
-
-Before deploying, add the following files to the `public/` directory:
+## 📁 Assets (`public/`)
 
 | File | Description |
 |------|-------------|
-| `public/images/profile.jpg` | Your profile photo (shown in Hero & About) |
-| `public/images/chatbot.png` | QueryVault AI Chatbot screenshot |
-| `public/images/project-taskmanager.png` | Task Manager screenshot |
-| `public/images/project-fitnesstracker.png` | Fitness Tracker screenshot |
-| `public/Divyanshu_Raj_Resume_updated.pdf` | Your resume PDF (linked from Hero) |
+| `public/images/profile.png` | Profile photo (shown in Hero) |
+| `public/images/chatbot.png` | Query Vault 2.0 screenshot |
+| `public/images/task_management.png` | Task Management System screenshot |
+| `public/images/project-fitnesstracker.png` | FitPulse AI screenshot |
+| `public/Divyanshu_Raj_Resume_updated.pdf` | Resume PDF (linked from Hero) |
 
-Styled placeholders are shown until you add the images.
+## 🌐 Deploy to Vercel
 
-## 🌐 Deploy to Vercel (Free)
-
-```bash
-# 1. Initialize git & push to GitHub
-git init
-git add .
-git commit -m "Initial portfolio"
-git remote add origin https://github.com/spidyraj/divyanshu-portfolio.git
-git push -u origin main
-```
-
-2. Go to [vercel.com](https://vercel.com) → Sign in with GitHub
-3. Click **Add New Project** → Import your repo
-4. Framework: **Vite** (auto-detected)
-5. Click **Deploy** ✅
+1. Push changes to GitHub (`main` branch).
+2. Import the repository at [vercel.com](https://vercel.com) (Framework: **Vite**).
+3. Deploy — `vercel.json` handles SPA routing.
 
 **Live URL**: `https://portfoliodivyanshu.vercel.app/`
-
-> **Custom domain**: Vercel → Project Settings → Domains
 
 ## 🎨 Tech Stack
 
 - **React 18** + **Vite 4**
-- **Tailwind CSS 3** — utility-first styling
-- **Framer Motion** — animations
-- **React Router DOM 6** — routing (Home + Blog posts)
-- **React Icons** — SI and FI icon sets
-- **Google Fonts** — Playfair Display, Syne, IBM Plex Mono
+- **Tailwind CSS 3** — utility-first styling + CSS custom properties for Studio & Pixel themes
+- **Framer Motion** — scroll & hover animations
+- **React Router DOM 6** — client-side routing
+- **React Icons** — SI, FI, FA, BS, and IO5 icon sets
+- **Web Audio API** — zero-dependency synthesized 8-bit sound effects in Pixel mode
+- **Google Fonts** — Playfair Display, Syne, IBM Plex Mono, Silkscreen, Press Start 2P
